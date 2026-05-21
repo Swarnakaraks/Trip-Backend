@@ -11,7 +11,10 @@ export const authorization = (req, res, next) => {
     req.user = decoded;
 
     next();
-  } catch (error) {
+  } 
+  
+  
+  catch (error) {
     return res.status(401).json({
       message: "Invalid token or token not provided.",
     });

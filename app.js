@@ -8,10 +8,18 @@ import userRoutes from "./routes/user.route.js";
 import contactRoutes from "./routes/contact.route.js";
 import { configDotenv } from "dotenv";
 import { authorization } from "./middlewares/auth.middleware.js";
+import cors from 'cors';
+
 configDotenv();
 
 const app = express();
 app.use(express.json());
+
+app.use(cors({
+    origin: process.env.FRONTEND_URL || "http://localhost:5173",
+    methods: ["Get", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["content-type", "Authorization"],
+}))
 
 app.use("/api/auth", authRoutes);
 app.use("/api", subsbcriberRoutes);
