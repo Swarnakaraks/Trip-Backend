@@ -34,6 +34,7 @@ export const registerUser = async (req, res) => {
   } catch (error) {
     res.status(500).json({
       message: "Error registering user",
+      error: error
     });
     console.log(error);
   }
